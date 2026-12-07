@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Um diário em português sobre aprender holandês.">
+  <title>{{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">NL</span>
+      {{ site.title | escape }}
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#posts">Publicações</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="conteudo">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Diário de aprendizado</p>
+        <h1 id="titulo">Como aprendi <em>holandês.</em></h1>
+        <p class="intro">Minha história com o holandês, das primeiras palavras às descobertas que fiz pelo caminho.</p>
+        <a class="button" href="#posts">Ler o blog <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="hero-photo">
+        <img src="{{ '/assets/images/amsterda.jpg' | relative_url }}" alt="Bicicleta junto à grade de uma ponte sobre um canal de Amsterdã" width="1254" height="1254" fetchpriority="high">
+        <figcaption>Amsterdã, Países Baixos</figcaption>
+      </figure>
+    </section>
+
+    <div class="journal">
+      <section id="posts" aria-labelledby="posts-titulo">
+        <h2 id="posts-titulo">Últimas publicações</h2>
+        <div class="post-list">
+          {% for post in site.posts limit: 5 %}
+          <article class="post">
+            <p class="post-meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d/%m/%Y' }}</time>
+              {% if post.author %}<span>{{ post.author | escape }}</span>{% endif %}
+            </p>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }} <span aria-hidden="true">↗</span></a></h3>
+            <p class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 24 | escape }}</p>
+          </article>
+          {% else %}
+          <p>Ainda não há publicações.</p>
+          {% endfor %}
+        </div>
+        {% if site.posts.size > 5 %}
+        <a class="archive" href="{{ '/blog.html' | relative_url }}">Ver todas as publicações <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </section>
+
+      <aside class="about" id="sobre" aria-labelledby="sobre-titulo">
+        <h2 class="eyebrow" id="sobre-titulo">Sobre o blog</h2>
+        <p class="greeting" lang="nl">Hoi!</p>
+        <p>Sou Elvis Silva. Este é meu caderno de anotações em português sobre aprender holandês.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>{{ site.title | escape }}</p>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
