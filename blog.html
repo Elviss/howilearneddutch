@@ -1,14 +1,19 @@
 ---
-layout: default
+layout: site
 title: Blog
+description: Todas as publicações do diário sobre aprender holandês.
 ---
-<h1>Últimos Posts</h1>
 
-<ul>
-    {% for post in site.posts %}
-    <li>
-        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-        <p>{{ post.excerpt }}</p>
-    </li>
-    {% endfor %}
-</ul>
+<div class="editorial-page">
+  <header class="editorial-header">
+    <div class="editorial-column">
+      <a class="editorial-back" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> Início</a>
+      <h1>Todas as publicações</h1>
+      <p class="intro">Relatos e anotações de um diário sobre aprender holandês.</p>
+    </div>
+  </header>
+
+  <div class="editorial-column archive-content">
+    {% include post-list.html heading="h2" %}
+  </div>
+</div>

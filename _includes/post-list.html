@@ -1,0 +1,15 @@
+{% assign post_limit = include.limit | default: site.posts.size %}
+<div class="post-list">
+  {% for post in site.posts limit: post_limit %}
+  <article class="post">
+    <p class="post-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d/%m/%Y' }}</time>
+      {% if post.author %}<span>{{ post.author | escape }}</span>{% endif %}
+    </p>
+    <{{ include.heading }} class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }} <span aria-hidden="true">↗</span></a></{{ include.heading }}>
+    <p class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 24 | escape }}</p>
+  </article>
+  {% else %}
+  <p>Ainda não há publicações.</p>
+  {% endfor %}
+</div>

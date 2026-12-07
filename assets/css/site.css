@@ -98,7 +98,7 @@ a:focus-visible {
   text-decoration: none;
 }
 
-.site-header nav a:hover, .post h3 a:hover {
+.site-header nav a:hover, .post-title a:hover {
   text-decoration: underline;
 }
 
@@ -216,16 +216,16 @@ a:focus-visible {
   font-size: .8rem;
 }
 
-.post h3 {
+.post-title {
   margin-block: .35rem;
   font: 400 1.65rem/1.2 var(--serif);
 }
 
-.post h3 a {
+.post-title a {
   text-decoration: none;
 }
 
-.post h3 span {
+.post-title span {
   margin-inline-start: .3rem;
   color: var(--green);
   font: 1rem var(--sans);
@@ -258,24 +258,24 @@ a:focus-visible {
   color: var(--muted);
 }
 
-.reading {
+.editorial-page {
   padding-block-start: clamp(1rem, 4vw, 3rem);
 }
 
-.reading-column {
+.editorial-column {
   inline-size: min(100%, 60ch);
   margin-inline: auto;
   font-size: clamp(1rem, .94rem + .28vw, 1.125rem);
   overflow-wrap: anywhere;
 }
 
-.reading-header {
+.editorial-header {
   padding: clamp(1.5rem, 4.5vw, 4rem);
   border-radius: .5rem;
   background: var(--accent);
 }
 
-.reading-back {
+.editorial-back {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
@@ -285,7 +285,7 @@ a:focus-visible {
   font-weight: 700;
 }
 
-.reading h1 {
+.editorial-header h1 {
   margin-block: .7rem 1rem;
   color: var(--green);
   font: 400 clamp(2.75rem, 1.75rem + 4.25vw, 5.5rem)/1.02 var(--serif);
@@ -293,12 +293,15 @@ a:focus-visible {
   text-wrap: balance;
 }
 
-.reading-header .post-meta {
+.editorial-header .post-meta {
   color: var(--green);
 }
 
-.reading-content {
+.reading-content, .archive-content {
   padding-block: clamp(1.75rem, 5vw, 4rem);
+}
+
+.reading-content {
   line-height: 1.75;
 }
 

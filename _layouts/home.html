@@ -18,23 +18,8 @@ layout: site
     <div class="journal">
       <section id="posts" aria-labelledby="posts-titulo">
         <h2 id="posts-titulo">Últimas publicações</h2>
-        <div class="post-list">
-          {% for post in site.posts limit: 5 %}
-          <article class="post">
-            <p class="post-meta">
-              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d/%m/%Y' }}</time>
-              {% if post.author %}<span>{{ post.author | escape }}</span>{% endif %}
-            </p>
-            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }} <span aria-hidden="true">↗</span></a></h3>
-            <p class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 24 | escape }}</p>
-          </article>
-          {% else %}
-          <p>Ainda não há publicações.</p>
-          {% endfor %}
-        </div>
-        {% if site.posts.size > 5 %}
+        {% include post-list.html heading="h3" limit=5 %}
         <a class="archive" href="{{ '/blog.html' | relative_url }}">Ver todas as publicações <span aria-hidden="true">↗</span></a>
-        {% endif %}
       </section>
 
       <aside class="about" id="sobre" aria-labelledby="sobre-titulo">

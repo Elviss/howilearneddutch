@@ -2,10 +2,10 @@
 layout: site
 ---
 
-<article class="reading">
-  <header class="reading-header">
-    <div class="reading-column">
-      <a class="reading-back" href="{{ '/' | relative_url }}#posts"><span aria-hidden="true">←</span> Publicações</a>
+<article class="editorial-page">
+  <header class="editorial-header">
+    <div class="editorial-column">
+      <a class="editorial-back" href="{{ '/' | relative_url }}#posts"><span aria-hidden="true">←</span> Publicações</a>
       <h1>{{ page.title | escape }}</h1>
       <p class="post-meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d/%m/%Y' }}</time>
@@ -14,7 +14,7 @@ layout: site
     </div>
   </header>
 
-  <div class="reading-column reading-content">
+  <div class="editorial-column reading-content">
     {{ content }}
   </div>
 </article>
