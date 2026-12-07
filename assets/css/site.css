@@ -258,6 +258,89 @@ a:focus-visible {
   color: var(--muted);
 }
 
+.reading {
+  padding-block-start: clamp(1rem, 4vw, 3rem);
+}
+
+.reading-column {
+  inline-size: min(100%, 60ch);
+  margin-inline: auto;
+  font-size: clamp(1rem, .94rem + .28vw, 1.125rem);
+  overflow-wrap: anywhere;
+}
+
+.reading-header {
+  padding: clamp(1.5rem, 4.5vw, 4rem);
+  border-radius: .5rem;
+  background: var(--accent);
+}
+
+.reading-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: 2.75rem;
+  color: var(--green);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.reading h1 {
+  margin-block: .7rem 1rem;
+  color: var(--green);
+  font: 400 clamp(2.75rem, 1.75rem + 4.25vw, 5.5rem)/1.02 var(--serif);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.reading-header .post-meta {
+  color: var(--green);
+}
+
+.reading-content {
+  padding-block: clamp(1.75rem, 5vw, 4rem);
+  line-height: 1.75;
+}
+
+.reading-content > * + * {
+  margin-block-start: 1.2em;
+}
+
+.reading-content :is(h2, h3, h4) {
+  color: var(--green);
+  font-family: var(--serif);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.reading-content p {
+  text-wrap: pretty;
+}
+
+.reading-content a {
+  color: var(--green);
+}
+
+.reading-content img {
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: .5rem;
+}
+
+.reading-content blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: .25rem solid var(--accent);
+  color: var(--muted);
+}
+
+.reading-content pre {
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+
 @media (max-width: 45rem) {
   .hero, .journal {
     grid-template-columns: minmax(0, 1fr);

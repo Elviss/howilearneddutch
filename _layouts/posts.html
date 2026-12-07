@@ -1,8 +1,20 @@
 ---
-layout: default
+layout: site
 ---
 
-<h1>{{ page.title }}</h1>
-<p>{{ page.date | date_to_string }} - {{ page.author }}</p>
+<article class="reading">
+  <header class="reading-header">
+    <div class="reading-column">
+      <a class="reading-back" href="{{ '/' | relative_url }}#posts"><span aria-hidden="true">←</span> Publicações</a>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d/%m/%Y' }}</time>
+        {% if page.author %}<span>{{ page.author | escape }}</span>{% endif %}
+      </p>
+    </div>
+  </header>
 
-{{ content }}
+  <div class="reading-column reading-content">
+    {{ content }}
+  </div>
+</article>

@@ -1,26 +1,7 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Um diário em português sobre aprender holandês.">
-  <title>{{ site.title | escape }}</title>
-  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
-</head>
-<body id="inicio">
-  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-  <header class="site-header wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <span class="brand-mark" aria-hidden="true">NL</span>
-      {{ site.title | escape }}
-    </a>
-    <nav aria-label="Navegação principal">
-      <a href="#posts">Publicações</a>
-      <a href="#sobre">Sobre</a>
-    </nav>
-  </header>
+---
+layout: site
+---
 
-  <main class="wrap" id="conteudo">
     <section class="hero" aria-labelledby="titulo">
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true"></span> Diário de aprendizado</p>
@@ -62,11 +43,3 @@
         <p>Sou Elvis Silva. Este é meu caderno de anotações em português sobre aprender holandês.</p>
       </aside>
     </div>
-  </main>
-
-  <footer class="site-footer wrap">
-    <p>{{ site.title | escape }}</p>
-    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
-  </footer>
-</body>
-</html>
